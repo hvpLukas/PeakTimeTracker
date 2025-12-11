@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracker - Started</title>
+    <link rel="stylesheet" href="../Assets/commonPageStyles.css">
+    <style>
+        .bg-container {
+            background-image: url('../Assets/MonkeyIdeaMeme.jpg');
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div id="timer" class="page-label">00:00:00</div>
+    </div>
+
+    <script>
+        const timerElement = document.getElementById('timer');
+        let startTime = Date.now();
+
+        function updateTimer() {
+            const elapsedTime = Date.now() - startTime;
+            const totalSeconds = Math.floor(elapsedTime / 1000);
+
+            const hours = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+            const minutes = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+            const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+
+            timerElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        setInterval(updateTimer, 1000);
+    </script>
+
+</body>
+</html>
